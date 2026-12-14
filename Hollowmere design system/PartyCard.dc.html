@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<sc-if value="{{ isFull }}" hint-placeholder-val="{{ true }}">
+<div style="position:relative;display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;padding:12px;background:#15110e;border:1px solid #33291f;border-radius:6px;overflow:hidden">
+<div style="position:relative;width:46px;height:46px;display:grid;place-items:center;background:#1e1813;border:1px solid #4a3c2e;border-radius:4px;font:600 14px/1 'Cinzel',serif;letter-spacing:.06em;color:#e0a84e">{{ mono }}<span style="position:absolute;right:3px;bottom:2px;font:500 10px/1 'IBM Plex Mono',monospace;color:#a8998a">{{ sexMark }}</span>
+<sc-if value="{{ isInjured }}"><div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(208,100,79,.3) 0 2px,transparent 2px 7px);border-radius:3px"></div></sc-if>
+</div>
+<div style="min-width:0;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;gap:8px;min-width:0">
+<span style="font:600 15px/1.2 'Cinzel',serif;color:#ebe3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0">{{ name }}</span>
+<sc-if value="{{ you }}"><span style="flex:none;padding:2px 5px;border:1px solid #4a3c2e;border-radius:3px;font:500 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#a8998a">YOU</span></sc-if>
+<sc-if value="{{ leader }}"><span style="flex:none;padding:2px 5px;background:rgba(224,168,78,.14);border:1px solid rgba(224,168,78,.5);border-radius:3px;font:500 9.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#e0a84e">◆ LEADER</span></sc-if>
+</div>
+<div style="font:italic 400 13px/1.3 'Spectral',serif;color:#a8998a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cls }} · {{ traits }}</div>
+<div style="display:flex;align-items:center;gap:8px">
+<div style="flex:1;height:6px;background:#2a221b;border-radius:3px;overflow:hidden">
+<sc-if value="{{ ok }}"><div style="height:100%;width:{{ hpPct }}%;background:#e0a84e"></div></sc-if>
+<sc-if value="{{ low }}"><div style="height:100%;width:{{ hpPct }}%;background:#a8432f"></div></sc-if>
+</div>
+<sc-if value="{{ alive }}"><span style="font:500 11px/1 'IBM Plex Mono',monospace;color:#a8998a">{{ hpText }}</span></sc-if>
+</div>
+<sc-if value="{{ isInjured }}"><div style="font:500 11px/1.35 'IBM Plex Mono',monospace;color:#d0644f">INJURED · {{ note }}</div></sc-if>
+<sc-if value="{{ isFamiliar }}"><div style="font:italic 400 13px/1.3 'Spectral',serif;color:#9cc3c9">{{ note }}</div></sc-if>
+</div>
+<sc-if value="{{ isInjured }}"><div style="position:absolute;inset:0;border:1px solid rgba(208,100,79,.5);border-radius:6px;pointer-events:none"></div></sc-if>
+<sc-if value="{{ isFamiliar }}"><div style="position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(156,195,201,.32),inset 0 0 28px rgba(156,195,201,.09);pointer-events:none"></div></sc-if>
+<sc-if value="{{ isDead }}"><div style="position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;padding:9px 11px;background:rgba(13,11,9,.35);backdrop-filter:grayscale(1) brightness(.5);-webkit-backdrop-filter:grayscale(1) brightness(.5);border:1px dashed #4a3c2e;border-radius:6px"><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#c9bdae">† FELL · {{ note }}</span></div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ isRow }}">
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 6px 9px;background:#15110e;border:1px solid #33291f;border-radius:6px;min-width:0;overflow:hidden">
+<div style="position:relative;width:36px;height:36px;display:grid;place-items:center;background:#1e1813;border:1px solid #4a3c2e;border-radius:4px;font:600 12px/1 'Cinzel',serif;color:#e0a84e">{{ mono }}
+<sc-if value="{{ isInjured }}"><div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(208,100,79,.3) 0 2px,transparent 2px 6px);border-radius:3px"></div></sc-if>
+</div>
+<span style="max-width:100%;font:600 11.5px/1.1 'Cinzel',serif;color:#ebe3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ short }}</span>
+<div style="width:100%;height:4px;background:#2a221b;border-radius:2px;overflow:hidden">
+<sc-if value="{{ ok }}"><div style="height:100%;width:{{ hpPct }}%;background:#e0a84e"></div></sc-if>
+<sc-if value="{{ low }}"><div style="height:100%;width:{{ hpPct }}%;background:#a8432f"></div></sc-if>
+</div>
+<span style="font:500 10px/1 'IBM Plex Mono',monospace;color:#a8998a">{{ hpText }}</span>
+<sc-if value="{{ leader }}"><span style="position:absolute;top:4px;left:5px;font:500 10px/1 'IBM Plex Mono',monospace;color:#e0a84e">◆</span></sc-if>
+<sc-if value="{{ isInjured }}"><div style="position:absolute;inset:0;border:1px solid rgba(208,100,79,.55);border-radius:6px;pointer-events:none"></div></sc-if>
+<sc-if value="{{ isFamiliar }}"><div style="position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(156,195,201,.35),inset 0 0 18px rgba(156,195,201,.1);pointer-events:none"></div></sc-if>
+<sc-if value="{{ isDead }}"><div style="position:absolute;inset:0;background:rgba(13,11,9,.35);backdrop-filter:grayscale(1) brightness(.5);-webkit-backdrop-filter:grayscale(1) brightness(.5);border:1px dashed #4a3c2e;border-radius:6px"></div></sc-if>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:300,&quot;height&quot;:120},&quot;name&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Bram Holloway&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;cls&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Knight&quot;,&quot;Mage&quot;,&quot;Archer&quot;,&quot;Swordsman&quot;,&quot;Monk&quot;,&quot;Barbarian&quot;],&quot;default&quot;:&quot;Knight&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;sex&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;M&quot;,&quot;F&quot;],&quot;default&quot;:&quot;M&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;hp&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:30,&quot;tsType&quot;:&quot;number&quot;},&quot;max&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:30,&quot;tsType&quot;:&quot;number&quot;},&quot;state&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;healthy&quot;,&quot;injured&quot;,&quot;dead&quot;,&quot;familiar&quot;],&quot;default&quot;:&quot;healthy&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;leader&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;you&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;traits&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;note&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;full&quot;,&quot;row&quot;],&quot;default&quot;:&quot;full&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const s = p.state ?? 'healthy';
+    const cls = p.cls ?? 'Knight';
+    const hp = Number(p.hp ?? 30), max = Number(p.max ?? 30);
+    const monos = { Knight: 'KN', Mage: 'MG', Archer: 'AR', Swordsman: 'SW', Monk: 'MK', Barbarian: 'BB' };
+    const name = p.who ?? 'Bram Holloway';
+    const low = s === 'injured' || hp / max < 0.35;
+    const isRow = p.variant === 'row';
+    return {
+      name, short: name.split(' ')[0], cls, traits: p.traits ?? '',
+      mono: monos[cls] ?? cls.slice(0, 2).toUpperCase(),
+      sexMark: p.sex === 'F' ? '♀' : '♂',
+      hpText: s === 'dead' ? `0/${max}` : `${hp}/${max}`,
+      hpPct: s === 'dead' ? 0 : Math.round((hp / max) * 100),
+      low, ok: !low,
+      isDead: s === 'dead', alive: s !== 'dead', isInjured: s === 'injured', isFamiliar: s === 'familiar',
+      leader: !!p.leader && p.leader !== 'false', you: !!p.you && p.you !== 'false',
+      note: p.note ?? '', isRow, isFull: !isRow,
+    };
+  }
+}
+</script>
+</body>
+</html>

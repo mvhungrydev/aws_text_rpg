@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet data-dc-atomics><meta name="design_doc_mode" content="canvas"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Spectral:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"><style>body{margin:0;background:#1c1a17;font-family:'Spectral',serif;color:#ebe3d6}a{color:#e0a84e}a:hover{color:#f0c27a}input::placeholder{color:#7a6d60}.dv-turn{padding:48px 52px 40px;border-bottom:1px solid rgba(255,255,255,.06);scroll-margin-top:16px}.dv-thd{display:flex;align-items:baseline;gap:10px;margin:0 0 22px}.dv-tid{font:600 10px ui-monospace,Menlo,monospace;padding:3px 7px;background:#ebe3d6;color:#1c1a17;border-radius:4px;text-decoration:none}.dv-tname{font:600 14px/1.2 system-ui,sans-serif;color:#ebe3d6}.dv-opts{display:flex;flex-wrap:wrap;gap:32px;align-items:flex-start}.dv-opt{flex:none;display:flex;flex-direction:column;gap:10px;scroll-margin-top:16px}.dv-oid{font:600 10.5px ui-monospace,Menlo,monospace;padding:3px 7px;background:rgba(255,255,255,.1);color:#ebe3d6;border-radius:5px;text-decoration:none}.dv-olabel{display:flex;align-items:baseline;gap:8px;font:400 12px/1.3 system-ui,sans-serif;color:rgba(235,227,214,.6)}.dv-card{max-width:100%;background:#0d0b09;border:1px solid #2c2620;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}.dv-opt:target .dv-oid{background:#e0a84e;color:#1a120a}.dv-next{margin:24px 0 0;font:12px/1.5 system-ui,sans-serif;color:rgba(235,227,214,.5)}</style></helmet>
+<section class="dv-turn" id="t1" data-screen-label="Style guide">
+<div class="dv-thd"><a class="dv-tid" href="#t1">1</a><span class="dv-tname">Hollowmere — style guide &amp; party member card</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1a"><div class="dv-olabel"><a class="dv-oid" href="#1a">1a</a>Component style guide</div>
+<div class="dv-card" style="width:1280px">
+<div style="padding:56px 64px;display:flex;flex-direction:column;gap:56px;background:radial-gradient(ellipse 60% 40% at 20% 0%,rgba(224,168,78,.08),transparent 70%),#0d0b09">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid #33291f;padding-bottom:28px">
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#e0a84e">INTERFACE STYLE GUIDE · v0.1</span><span style="font:700 48px/1 'Cinzel',serif;letter-spacing:.12em;color:#ebe3d6">HOLLOWMERE</span></div>
+<p style="margin:0;max-width:420px;font:italic 400 16px/1.55 'Spectral',serif;color:#a8998a;text-wrap:pretty">Torchlight on near-black. Warm, worn, quiet — color is spent only on what matters: health, leadership, injury, and the faint echo of someone you've met before.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#a8998a">01 — PALETTE</span>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px">
+<sc-for list="{{ palette }}" as="c" hint-placeholder-count="12">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="height:72px;border-radius:4px;border:1px solid #33291f;background:{{ c.hex }}"></div>
+<span style="font:600 14px/1.2 'Cinzel',serif;color:#ebe3d6">{{ c.name }}</span>
+<span style="font:400 11px/1.3 'IBM Plex Mono',monospace;color:#a8998a">{{ c.hex }} · {{ c.role }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px">
+<div style="display:flex;flex-direction:column;gap:20px">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#a8998a">02 — TYPOGRAPHY</span>
+<div style="display:flex;flex-direction:column;border-top:1px solid #33291f">
+<div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid #33291f"><span style="font:400 11px/1.4 'IBM Plex Mono',monospace;color:#a8998a">Display · Cinzel 700<br>56 / 1.0 · +.04em</span><span style="font:700 56px/1 'Cinzel',serif;letter-spacing:.04em;color:#ebe3d6">You died.</span></div>
+<div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid #33291f"><span style="font:400 11px/1.4 'IBM Plex Mono',monospace;color:#a8998a">H1 · Cinzel 600<br>32 / 1.15</span><span style="font:600 32px/1.15 'Cinzel',serif;color:#ebe3d6">The Gutter Lantern</span></div>
+<div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid #33291f"><span style="font:400 11px/1.4 'IBM Plex Mono',monospace;color:#a8998a">H2 · Cinzel 600<br>20 / 1.2</span><span style="font:600 20px/1.2 'Cinzel',serif;color:#ebe3d6">Wren Ashby</span></div>
+<div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid #33291f"><span style="font:400 11px/1.4 'IBM Plex Mono',monospace;color:#a8998a">Narrative · Spectral<br>18 / 1.65 (16 mobile)</span><span style="font:400 18px/1.65 'Spectral',serif;color:#ebe3d6;text-wrap:pretty">The stair ends in water, ankle-deep and colder than it has any right to be.</span></div>
+<div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid #33291f"><span style="font:400 11px/1.4 'IBM Plex Mono',monospace;color:#a8998a">Body / voice · Spectral<br>15 / 1.5 · italic</span><span style="font:italic 400 15px/1.5 'Spectral',serif;color:#a8998a">Dutiful · Stubborn · Dry humor</span></div>
+<div style="display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid #33291f"><span style="font:400 11px/1.4 'IBM Plex Mono',monospace;color:#a8998a">Label / stat · Plex Mono<br>11–13 · caps +.12em</span><span style="font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#ebe3d6">DEPTH 4 · HP 22/28 · TORCH 41%</span></div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#a8998a">03 — CONTROLS &amp; SIGNALS</span>
+<div style="display:flex;flex-wrap:wrap;gap:12px">
+<button style="height:44px;padding:0 20px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;cursor:pointer">DESCEND</button>
+<button style="height:44px;padding:0 20px;background:transparent;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:600 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;cursor:pointer">RECRUIT</button>
+<button style="height:44px;padding:0 20px;background:transparent;color:#7a6d60;border:1px dashed #33291f;border-radius:4px;font:600 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em">PARTY FULL</button>
+</div>
+<input placeholder="Describe what you do…" style="height:44px;padding:0 14px;background:#0d0b09;border:1px solid #4a3c2e;border-radius:4px;color:#ebe3d6;font:400 15px 'Spectral',serif;outline:none">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:6px;background:#2a221b;border-radius:3px;overflow:hidden"><div style="width:86%;height:100%;background:#e0a84e"></div></div><span style="width:110px;font:500 11px 'IBM Plex Mono',monospace;color:#a8998a">HP · healthy</span></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:6px;background:#2a221b;border-radius:3px;overflow:hidden"><div style="width:30%;height:100%;background:#a8432f"></div></div><span style="width:110px;font:500 11px 'IBM Plex Mono',monospace;color:#a8998a">HP · &lt;35% / injured</span></div>
+<div style="display:flex;align-items:center;gap:10px"><div style="flex:1;height:6px;background:#2a221b;border-radius:3px;border:1px dashed #4a3c2e"></div><span style="width:110px;font:500 11px 'IBM Plex Mono',monospace;color:#a8998a">HP · fallen</span></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="padding:4px 7px;background:rgba(224,168,78,.14);border:1px solid rgba(224,168,78,.5);border-radius:3px;font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#e0a84e">◆ LEADER</span>
+<span style="padding:4px 7px;border:1px solid rgba(208,100,79,.55);border-radius:3px;font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#d0644f">INJURED</span>
+<span style="padding:4px 7px;border:1px solid rgba(156,195,201,.4);border-radius:3px;font:italic 400 13px/1 'Spectral',serif;color:#9cc3c9">something familiar…</span>
+<span style="padding:4px 7px;border:1px dashed #4a3c2e;border-radius:3px;font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#a8998a">† FELL</span>
+</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:24px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#a8998a">04 — CLASS ICONOGRAPHY · 6 CLASSES × ♂/♀</span><span style="max-width:620px;font:italic 400 14px/1.5 'Spectral',serif;color:#a8998a;text-align:right;text-wrap:pretty">Direction: carved-woodcut sigils, single-color Ember on Hearth, ~2px line. Male/female variants differ in silhouette and gear, never color. Fallback in-app: two-letter Cinzel monogram tile.</span></div>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px">
+<sc-for list="{{ classes }}" as="k" hint-placeholder-count="6">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<div style="aspect-ratio:1;display:flex;align-items:flex-end;padding:6px;border:1px solid #33291f;border-radius:4px;background:repeating-linear-gradient(135deg,#1e1813 0 6px,#17130f 6px 12px);font:400 9.5px/1.2 'IBM Plex Mono',monospace;color:#a8998a">♂ sigil</div>
+<div style="aspect-ratio:1;display:flex;align-items:flex-end;padding:6px;border:1px solid #33291f;border-radius:4px;background:repeating-linear-gradient(135deg,#1e1813 0 6px,#17130f 6px 12px);font:400 9.5px/1.2 'IBM Plex Mono',monospace;color:#a8998a">♀ sigil</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px"><span style="width:28px;height:28px;display:grid;place-items:center;background:#1e1813;border:1px solid #4a3c2e;border-radius:3px;font:600 11px/1 'Cinzel',serif;color:#e0a84e">{{ k.mono }}</span><span style="font:600 14px/1 'Cinzel',serif;color:#ebe3d6">{{ k.name }}</span></div>
+<span style="font:400 11px/1.4 'IBM Plex Mono',monospace;color:#a8998a">{{ k.motif }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="dv-opt" id="1b"><div class="dv-olabel"><a class="dv-oid" href="#1b">1b</a>Party member card — states &amp; compact variant</div>
+<div class="dv-card" style="width:1280px">
+<div style="padding:48px 56px;display:flex;flex-direction:column;gap:36px">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px">
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#e0a84e">HEALTHY</span><dc-import name="PartyCard" cls="Knight" who="Bram Holloway" sex="M" hp="38" max="44" leader="{{ true }}" traits="Dutiful, stubborn" hint-size="100%,96px"></dc-import><p style="margin:0;font:400 14px/1.5 'Spectral',serif;color:#a8998a;text-wrap:pretty">Ember HP bar, crisp monogram. Leader tag lives beside the name.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#d0644f">INJURED</span><dc-import name="PartyCard" cls="Archer" who="Wren Ashby" sex="F" hp="11" max="30" state="injured" traits="Sharp-tongued" note="cracked ribs · −2 accuracy" hint-size="100%,116px"></dc-import><p style="margin:0;font:400 14px/1.5 'Spectral',serif;color:#a8998a;text-wrap:pretty">Blood outline, hatched sigil, red bar. The combat penalty is spelled out — never just an icon.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#a8998a">DEAD</span><dc-import name="PartyCard" cls="Barbarian" who="Oskar Vell" sex="M" hp="0" max="48" state="dead" traits="Loud, generous" note="DEPTH 3" hint-size="100%,96px"></dc-import><p style="margin:0;font:400 14px/1.5 'Spectral',serif;color:#a8998a;text-wrap:pretty">Desaturated and dimmed in place, dashed edge. Stays in the party list — the absence should be felt.</p></div>
+<div style="display:flex;flex-direction:column;gap:12px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#9cc3c9">FAMILIAR</span><dc-import name="PartyCard" cls="Monk" who="Tobiah Marsh" sex="M" hp="26" max="32" state="familiar" traits="Quiet, watchful" note="You can't quite place him." hint-size="100%,116px"></dc-import><p style="margin:0;font:400 14px/1.5 'Spectral',serif;color:#a8998a;text-wrap:pretty">A faint cold glow and one line of doubt. No names, no history — just a feeling.</p></div>
+</div>
+<div style="display:flex;align-items:center;gap:40px;padding-top:28px;border-top:1px solid #33291f">
+<div style="display:flex;flex-direction:column;gap:6px;max-width:300px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#a8998a">COMPACT · MOBILE STRIP</span><p style="margin:0;font:400 14px/1.5 'Spectral',serif;color:#a8998a">Same four states at 80px — outline, hatch, dim and glow carry the meaning without text.</p></div>
+<div style="display:grid;grid-template-columns:repeat(4,84px);gap:8px">
+<dc-import name="PartyCard" variant="row" cls="Knight" who="Bram Holloway" hp="38" max="44" leader="{{ true }}" hint-size="84px,96px"></dc-import>
+<dc-import name="PartyCard" variant="row" cls="Archer" who="Wren Ashby" sex="F" hp="11" max="30" state="injured" hint-size="84px,96px"></dc-import>
+<dc-import name="PartyCard" variant="row" cls="Barbarian" who="Oskar Vell" hp="0" max="48" state="dead" hint-size="84px,96px"></dc-import>
+<dc-import name="PartyCard" variant="row" cls="Monk" who="Tobiah Marsh" hp="26" max="32" state="familiar" hint-size="84px,96px"></dc-import>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dv-turn" id="s-login" data-screen-label="Login">
+<div class="dv-thd"><a class="dv-tid" href="#s-login">1</a><span class="dv-tname">Login / sign-up · verify email</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1c"><div class="dv-olabel"><a class="dv-oid" href="#1c">1c</a>Desktop · sign in</div>
+<div class="dv-card" style="width:1280px;height:800px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)">
+<div style="position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:40px 48px;background:radial-gradient(ellipse 70% 55% at 55% 70%,rgba(224,168,78,.16),transparent 70%),repeating-linear-gradient(135deg,#17130f 0 10px,#120f0c 10px 20px);border-right:1px solid #33291f">
+<span style="font:400 11px/1.4 'IBM Plex Mono',monospace;color:#a8998a">KEY ART — torchlit tavern doorway at night, rain, warm light spilling onto wet stone</span>
+<div style="display:flex;flex-direction:column;gap:16px">
+<span style="font:700 52px/1 'Cinzel',serif;letter-spacing:.14em;color:#ebe3d6">HOLLOWMERE</span>
+<p style="margin:0;max-width:440px;font:italic 400 19px/1.55 'Spectral',serif;color:#cfc4b4;text-wrap:pretty">Wake in the tavern. Choose who walks beside you. Try to remember them.</p>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;padding:48px">
+<div style="width:100%;max-width:380px;display:flex;flex-direction:column;gap:22px">
+<div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #33291f">
+<span style="padding:0 0 12px;border-bottom:2px solid #e0a84e;text-align:center;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#ebe3d6">SIGN IN</span>
+<span style="padding:0 0 12px;text-align:center;font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">CREATE ACCOUNT</span>
+</div>
+<h1 style="margin:0;font:600 30px/1.15 'Cinzel',serif;color:#ebe3d6">Return to the tavern</h1>
+<label style="display:flex;flex-direction:column;gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">EMAIL</span><input value="ysolde@gmail.com" style="height:46px;padding:0 14px;background:#15110e;border:1px solid #4a3c2e;border-radius:4px;color:#ebe3d6;font:400 16px 'Spectral',serif;outline:none"></label>
+<label style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;justify-content:space-between;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">PASSWORD<a href="#" style="letter-spacing:0;text-decoration:none">Forgot?</a></span><input type="password" value="hunter22" style="height:46px;padding:0 14px;background:#15110e;border:1px solid #e0a84e;box-shadow:0 0 0 3px rgba(224,168,78,.15);border-radius:4px;color:#ebe3d6;font:400 16px 'Spectral',serif;outline:none"></label>
+<button style="height:48px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;cursor:pointer">SIGN IN</button>
+<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;height:1px;background:#33291f"></div><span style="font:400 11px 'IBM Plex Mono',monospace;color:#a8998a">OR CONTINUE WITH</span><div style="flex:1;height:1px;background:#33291f"></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<sc-for list="{{ sso }}" as="s" hint-placeholder-count="4"><button style="height:44px;display:flex;align-items:center;justify-content:center;gap:10px;background:#15110e;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:500 14px/1 'Spectral',serif;cursor:pointer"><span style="width:18px;height:18px;display:grid;place-items:center;border:1px dashed #7a6d60;border-radius:3px;font:500 9px 'IBM Plex Mono',monospace;color:#a8998a">{{ s.i }}</span>{{ s.name }}</button></sc-for>
+</div>
+<p style="margin:0;font:400 13px/1.5 'Spectral',serif;color:#a8998a;text-wrap:pretty">Playing means taking part in the Hollowmere attachment study. <a href="#">What we record</a></p>
+</div>
+</div>
+</div>
+</div>
+<div class="dv-opt" id="1d"><div class="dv-olabel"><a class="dv-oid" href="#1d">1d</a>Mobile · create account</div>
+<div class="dv-card" style="width:390px;height:844px;display:flex;flex-direction:column">
+<div style="height:190px;flex:none;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:20px 24px;background:radial-gradient(ellipse 80% 70% at 50% 100%,rgba(224,168,78,.18),transparent 70%),repeating-linear-gradient(135deg,#17130f 0 10px,#120f0c 10px 20px);border-bottom:1px solid #33291f">
+<span style="font:400 10px/1.4 'IBM Plex Mono',monospace;color:#a8998a">KEY ART — tavern doorway, cropped</span>
+<span style="font:700 30px/1 'Cinzel',serif;letter-spacing:.14em;color:#ebe3d6">HOLLOWMERE</span>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;padding:24px">
+<div style="display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid #33291f">
+<span style="padding:0 0 11px;text-align:center;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">SIGN IN</span>
+<span style="padding:0 0 11px;border-bottom:2px solid #e0a84e;text-align:center;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#ebe3d6">CREATE ACCOUNT</span>
+</div>
+<label style="display:flex;flex-direction:column;gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">EMAIL</span><input placeholder="you@example.com" style="height:46px;padding:0 14px;background:#15110e;border:1px solid #4a3c2e;border-radius:4px;color:#ebe3d6;font:400 16px 'Spectral',serif;outline:none"></label>
+<label style="display:flex;flex-direction:column;gap:7px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">PASSWORD</span><input type="password" placeholder="At least 10 characters" style="height:46px;padding:0 14px;background:#15110e;border:1px solid #4a3c2e;border-radius:4px;color:#ebe3d6;font:400 16px 'Spectral',serif;outline:none"></label>
+<button style="height:48px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">CREATE ACCOUNT</button>
+<div style="display:flex;align-items:center;gap:12px"><div style="flex:1;height:1px;background:#33291f"></div><span style="font:400 11px 'IBM Plex Mono',monospace;color:#a8998a">OR</span><div style="flex:1;height:1px;background:#33291f"></div></div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<sc-for list="{{ sso }}" as="s" hint-placeholder-count="4"><button style="height:44px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#15110e;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:500 15px/1 'Spectral',serif"><span style="width:18px;height:18px;display:grid;place-items:center;border:1px dashed #7a6d60;border-radius:3px;font:500 9px 'IBM Plex Mono',monospace;color:#a8998a">{{ s.i }}</span>Continue with {{ s.name }}</button></sc-for>
+</div>
+</div>
+</div>
+</div>
+<div class="dv-opt" id="1e"><div class="dv-olabel"><a class="dv-oid" href="#1e">1e</a>Mobile · verify your email</div>
+<div class="dv-card" style="width:390px;height:844px;display:flex;flex-direction:column;justify-content:center;gap:28px;padding:32px 28px;box-sizing:border-box;background:radial-gradient(ellipse 70% 40% at 50% 38%,rgba(224,168,78,.1),transparent 70%),#0d0b09">
+<div style="width:64px;height:64px;margin:0 auto;display:grid;place-items:center"><div style="width:44px;height:44px;transform:rotate(45deg);border:1.5px solid #e0a84e;box-shadow:0 0 30px rgba(224,168,78,.3);display:grid;place-items:center"><div style="width:12px;height:12px;background:#e0a84e"></div></div></div>
+<div style="display:flex;flex-direction:column;gap:12px;text-align:center">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#e0a84e">ONE MORE STEP</span>
+<h1 style="margin:0;font:600 28px/1.2 'Cinzel',serif;color:#ebe3d6">Check your email</h1>
+<p style="margin:0;font:400 17px/1.55 'Spectral',serif;color:#cfc4b4;text-wrap:pretty">We sent a sealed letter to <span style="color:#ebe3d6">y•••••@gmail.com</span>. Open the link inside to unbar the tavern door.</p>
+</div>
+<div style="display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border:1px solid #33291f;border-radius:4px;background:#15110e"><span style="width:8px;height:8px;border-radius:50%;background:#e0a84e;box-shadow:0 0 10px #e0a84e"></span><span style="font:500 12px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#a8998a">WAITING FOR VERIFICATION…</span></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<button style="height:48px;background:transparent;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:600 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">RESEND EMAIL · 0:42</button>
+<a href="#" style="text-align:center;padding:12px;font:400 15px 'Spectral',serif">Use a different email</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="dv-turn" id="s-tavern" data-screen-label="Tavern">
+<div class="dv-thd"><a class="dv-tid" href="#s-tavern">2</a><span class="dv-tname">Tavern · party formation &amp; leader vote</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1f"><div class="dv-olabel"><a class="dv-oid" href="#1f">1f</a>Desktop · forming the party (3 of 4, a stranger approaches)</div>
+<div class="dv-card" style="width:1280px;height:930px;display:flex;flex-direction:column">
+<div style="height:60px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid #33291f">
+<span style="font:700 17px/1 'Cinzel',serif;letter-spacing:.16em;color:#ebe3d6">HOLLOWMERE</span>
+<span style="font:600 16px/1 'Cinzel',serif;color:#e0a84e">The Gutter Lantern</span>
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">RUN 7 · 00:06</span>
+</div>
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr) 340px;background:radial-gradient(ellipse 50% 50% at 50% 0%,rgba(224,168,78,.07),transparent 70%)">
+<div style="display:flex;flex-direction:column;gap:18px;padding:24px;border-right:1px solid #33291f">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#a8998a">YOUR ADVENTURER</span>
+<label style="display:flex;flex-direction:column;gap:7px"><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">NAME</span><input value="Ysolde" style="height:42px;padding:0 12px;background:#15110e;border:1px solid #4a3c2e;border-radius:4px;color:#ebe3d6;font:600 16px 'Cinzel',serif;outline:none"></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;padding:3px;background:#15110e;border:1px solid #33291f;border-radius:4px">
+<span style="padding:9px 0;text-align:center;background:#1e1813;border:1px solid #4a3c2e;border-radius:3px;font:500 12px/1 'IBM Plex Mono',monospace;color:#ebe3d6">♀ FEMALE</span>
+<span style="padding:9px 0;text-align:center;font:500 12px/1 'IBM Plex Mono',monospace;color:#a8998a">♂ MALE</span>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<sc-for list="{{ classes }}" as="k" hint-placeholder-count="6">
+<div style="position:relative;display:flex;flex-direction:column;gap:8px;padding:12px;background:#15110e;border:1px solid #33291f;border-radius:5px;cursor:pointer">
+<span style="width:32px;height:32px;display:grid;place-items:center;background:#1e1813;border:1px solid #4a3c2e;border-radius:3px;font:600 11px/1 'Cinzel',serif;color:#e0a84e">{{ k.mono }}</span>
+<span style="font:600 14px/1 'Cinzel',serif;color:#ebe3d6">{{ k.name }}</span>
+<span style="font:italic 400 12.5px/1.3 'Spectral',serif;color:#a8998a">{{ k.role }}</span>
+<sc-if value="{{ k.selected }}"><div style="position:absolute;inset:-1px;border:1px solid #e0a84e;border-radius:5px;background:rgba(224,168,78,.06);box-shadow:0 0 18px rgba(224,168,78,.12);pointer-events:none"></div></sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin:0;font:400 14px/1.5 'Spectral',serif;color:#a8998a;text-wrap:pretty"><span style="color:#ebe3d6">Mage.</span> Fragile and devastating. Wards, fire, and very little armor. <span style="font:500 11px 'IBM Plex Mono',monospace;color:#ebe3d6">HP 28</span></p>
+</div>
+<div style="display:flex;flex-direction:column;gap:18px;padding:24px 28px;min-width:0">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font:600 24px/1.2 'Cinzel',serif;color:#ebe3d6">In the tavern tonight</h2><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#a8998a">6 STRANGERS · 2 HAVE NOTICED YOU</span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px">
+<sc-for list="{{ roster }}" as="r" hint-placeholder-count="6">
+<div style="position:relative;display:flex;flex-direction:column;gap:10px;padding:16px;background:#15110e;border:1px solid #33291f;border-radius:6px">
+<div style="display:flex;gap:12px;align-items:center">
+<span style="width:44px;height:44px;flex:none;display:grid;place-items:center;background:#1e1813;border:1px solid #4a3c2e;border-radius:4px;font:600 14px/1 'Cinzel',serif;color:#e0a84e">{{ r.mono }}</span>
+<div style="display:flex;flex-direction:column;gap:5px;min-width:0"><span style="font:600 16px/1.1 'Cinzel',serif;color:#ebe3d6">{{ r.name }}</span><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.08em;color:#a8998a">{{ r.cls }} {{ r.sex }} · HP {{ r.hp }}</span></div>
+</div>
+<span style="font:500 11.5px/1.4 'IBM Plex Mono',monospace;color:#cfc4b4">{{ r.traits }}</span>
+<p style="margin:0;font:italic 400 14.5px/1.45 'Spectral',serif;color:#a8998a;text-wrap:pretty">{{ r.flavor }}</p>
+<sc-if value="{{ r.familiar }}"><p style="margin:0;font:italic 400 14px/1.4 'Spectral',serif;color:#9cc3c9">You can't place him. You're fairly sure you've never met.</p></sc-if>
+<sc-if value="{{ r.joined }}"><span style="align-self:flex-start;padding:6px 9px;border:1px solid #4a3c2e;border-radius:3px;font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">✓ IN YOUR PARTY</span></sc-if>
+<sc-if value="{{ r.approach }}"><div style="display:flex;flex-direction:column;gap:8px;padding:10px 12px;background:#1e1813;border-radius:4px"><span style="font:400 14px/1.4 'Spectral',serif;color:#ebe3d6">“Room for one more? I keep to myself.”</span><div style="display:flex;gap:8px"><button style="height:36px;padding:0 14px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em">ACCEPT</button><button style="height:36px;padding:0 14px;background:transparent;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:600 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em">NOT TONIGHT</button></div></div></sc-if>
+<sc-if value="{{ r.open }}"><div style="display:flex;gap:8px"><button style="height:36px;padding:0 14px;background:transparent;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:600 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em">RECRUIT</button><button style="height:36px;padding:0 12px;background:transparent;color:#a8998a;border:none;font:500 14px/1 'Spectral',serif">Talk</button></div></sc-if>
+<sc-if value="{{ r.familiar }}"><div style="position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(156,195,201,.3),inset 0 0 30px rgba(156,195,201,.07);pointer-events:none"></div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px;padding:24px;border-left:1px solid #33291f;background:#0f0d0b">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#a8998a">YOUR PARTY</span><span style="font:500 11px/1 'IBM Plex Mono',monospace;color:#ebe3d6">3 / 4</span></div>
+<dc-import name="PartyCard" cls="Mage" who="Ysolde" sex="F" hp="28" max="28" you="{{ true }}" traits="that's you" hint-size="100%,72px"></dc-import>
+<dc-import name="PartyCard" cls="Knight" who="Bram Holloway" sex="M" hp="44" max="44" traits="Dutiful, stubborn" hint-size="100%,72px"></dc-import>
+<dc-import name="PartyCard" cls="Archer" who="Wren Ashby" sex="F" hp="30" max="30" traits="Sharp-tongued" hint-size="100%,72px"></dc-import>
+<div style="height:72px;display:grid;place-items:center;border:1px dashed #4a3c2e;border-radius:6px;font:italic 400 14px 'Spectral',serif;color:#a8998a">An empty seat at the table</div>
+<div style="margin-top:auto;display:flex;flex-direction:column;gap:12px;padding-top:18px;border-top:1px solid #33291f">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#e0a84e">◆ LEADER VOTE</span>
+<p style="margin:0;font:400 14px/1.5 'Spectral',serif;color:#a8998a;text-wrap:pretty">Everyone votes, you included. The leader breaks deadlocks and speaks first in the dark.</p>
+<button style="height:46px;background:transparent;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:600 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">CALL THE VOTE</button>
+<button style="height:46px;background:#2a221b;color:#7a6d60;border:none;border-radius:4px;font:600 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">DESCEND — AFTER VOTE</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="dv-opt" id="1g"><div class="dv-olabel"><a class="dv-oid" href="#1g">1g</a>Mobile · tavern roster</div>
+<div class="dv-card" style="width:390px;height:844px;display:flex;flex-direction:column">
+<div style="flex:none;display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px"><span style="font:600 17px/1 'Cinzel',serif;color:#e0a84e">The Gutter Lantern</span><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;color:#a8998a">RUN 7</span></div>
+<div style="flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #33291f">
+<span style="padding:12px 0;text-align:center;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#a8998a">YOU</span>
+<span style="padding:12px 0;text-align:center;border-bottom:2px solid #e0a84e;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#ebe3d6">TAVERN</span>
+<span style="padding:12px 0;text-align:center;font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#a8998a">PARTY 3/4</span>
+</div>
+<div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:14px">
+<sc-for list="{{ roster }}" as="r" hint-placeholder-count="4">
+<div style="position:relative;flex:none;display:flex;flex-direction:column;gap:9px;padding:14px;background:#15110e;border:1px solid #33291f;border-radius:6px">
+<div style="display:flex;gap:12px;align-items:center">
+<span style="width:40px;height:40px;flex:none;display:grid;place-items:center;background:#1e1813;border:1px solid #4a3c2e;border-radius:4px;font:600 13px/1 'Cinzel',serif;color:#e0a84e">{{ r.mono }}</span>
+<div style="flex:1;display:flex;flex-direction:column;gap:5px;min-width:0"><span style="font:600 15px/1.1 'Cinzel',serif;color:#ebe3d6">{{ r.name }}</span><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;color:#a8998a">{{ r.cls }} {{ r.sex }} · {{ r.traits }}</span></div>
+</div>
+<p style="margin:0;font:italic 400 14.5px/1.4 'Spectral',serif;color:#a8998a">{{ r.flavor }}</p>
+<sc-if value="{{ r.joined }}"><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">✓ IN YOUR PARTY</span></sc-if>
+<sc-if value="{{ r.approach }}"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button style="height:44px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em">ACCEPT</button><button style="height:44px;background:transparent;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:600 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em">NOT TONIGHT</button></div></sc-if>
+<sc-if value="{{ r.open }}"><button style="height:44px;background:transparent;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:600 11.5px/1 'IBM Plex Mono',monospace;letter-spacing:.1em">RECRUIT</button></sc-if>
+<sc-if value="{{ r.familiar }}"><div style="position:absolute;inset:0;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(156,195,201,.3),inset 0 0 26px rgba(156,195,201,.07);pointer-events:none"></div></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div class="dv-opt" id="1h"><div class="dv-olabel"><a class="dv-oid" href="#1h">1h</a>Mobile · leader vote</div>
+<div class="dv-card" style="width:390px;height:844px;display:flex;flex-direction:column;background:radial-gradient(ellipse 80% 30% at 50% 0%,rgba(224,168,78,.1),transparent 70%),#0d0b09">
+<div style="flex:none;display:flex;flex-direction:column;gap:10px;padding:28px 22px 18px">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#e0a84e">◆ LEADER VOTE · 3 OF 4 CAST</span>
+<h1 style="margin:0;font:600 28px/1.15 'Cinzel',serif;color:#ebe3d6">Who leads you down?</h1>
+<p style="margin:0;font:400 15px/1.5 'Spectral',serif;color:#a8998a">The party has spoken. Yours is the last voice.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;padding:0 16px">
+<sc-for list="{{ votes }}" as="v" hint-placeholder-count="4">
+<div style="position:relative;display:flex;flex-direction:column;gap:10px;padding:14px;background:#15110e;border:1px solid #33291f;border-radius:6px">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid #7a6d60;display:grid;place-items:center"><sc-if value="{{ v.selected }}"><span style="width:10px;height:10px;border-radius:50%;background:#e0a84e"></span></sc-if></span>
+<span style="width:36px;height:36px;flex:none;display:grid;place-items:center;background:#1e1813;border:1px solid #4a3c2e;border-radius:4px;font:600 12px/1 'Cinzel',serif;color:#e0a84e">{{ v.mono }}</span>
+<span style="flex:1;font:600 15px/1.1 'Cinzel',serif;color:#ebe3d6">{{ v.name }}</span>
+<div style="display:flex;gap:4px"><sc-for list="{{ v.pips }}" as="p" hint-placeholder-count="1"><span style="width:8px;height:14px;background:#e0a84e;border-radius:1px"></span></sc-for></div>
+</div>
+<sc-if value="{{ v.quote }}"><p style="margin:0 0 0 32px;font:italic 400 14px/1.4 'Spectral',serif;color:#a8998a">{{ v.quote }}</p></sc-if>
+<sc-if value="{{ v.selected }}"><div style="position:absolute;inset:-1px;border:1px solid #e0a84e;border-radius:6px;background:rgba(224,168,78,.05);pointer-events:none"></div></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="flex:none;display:flex;flex-direction:column;gap:10px;padding:16px;border-top:1px solid #33291f">
+<span style="text-align:center;font:500 11px/1 'IBM Plex Mono',monospace;color:#a8998a">YOUR VOTE: BRAM · BRAM WOULD LEAD 2–1–1</span>
+<button style="height:50px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">SEAL THE VOTE &amp; DESCEND</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="dv-turn" id="s-dungeon" data-screen-label="Dungeon">
+<div class="dv-thd"><a class="dv-tid" href="#s-dungeon">3</a><span class="dv-tname">Dungeon · main game screen</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1i"><div class="dv-olabel"><a class="dv-oid" href="#1i">1i</a>Desktop · narrative log, choices, party sidebar</div>
+<div class="dv-card" style="width:1280px;height:860px;display:flex;flex-direction:column">
+<div style="height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 28px;border-bottom:1px solid #33291f">
+<div style="display:flex;align-items:baseline;gap:16px"><span style="font:600 16px/1 'Cinzel',serif;color:#ebe3d6">The Drowned Halls</span><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">DEPTH 4 · ROOM 3 / 7</span></div>
+<div style="display:flex;align-items:center;gap:20px"><div style="display:flex;align-items:center;gap:8px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">TORCH</span><div style="width:90px;height:4px;background:#2a221b;border-radius:2px;overflow:hidden"><div style="width:41%;height:100%;background:#e0a84e"></div></div><span style="font:500 11px/1 'IBM Plex Mono',monospace;color:#ebe3d6">41%</span></div><span style="font:500 11px/1 'IBM Plex Mono',monospace;color:#a8998a">00:38</span></div>
+</div>
+<div style="flex:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr)">
+<div style="display:flex;flex-direction:column;gap:12px;padding:20px;border-right:1px solid #33291f;background:#0f0d0b">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#a8998a">PARTY · 4</span>
+<dc-import name="PartyCard" cls="Mage" who="Ysolde" sex="F" hp="22" max="28" you="{{ true }}" traits="that's you" hint-size="100%,72px"></dc-import>
+<dc-import name="PartyCard" cls="Knight" who="Bram Holloway" sex="M" hp="38" max="44" leader="{{ true }}" traits="Dutiful, stubborn" hint-size="100%,72px"></dc-import>
+<dc-import name="PartyCard" cls="Archer" who="Wren Ashby" sex="F" hp="11" max="30" state="injured" traits="Sharp-tongued" note="cracked ribs · −2 accuracy" hint-size="100%,92px"></dc-import>
+<dc-import name="PartyCard" cls="Monk" who="Tobiah Marsh" sex="M" hp="26" max="32" state="familiar" traits="Quiet, watchful" note="He keeps glancing at you." hint-size="100%,92px"></dc-import>
+<div style="margin-top:auto;padding-top:14px;border-top:1px solid #33291f;font:400 13.5px/1.5 'Spectral',serif;color:#a8998a;text-wrap:pretty"><span style="color:#e0a84e">◆ Bram leads.</span> On split decisions the party follows him unless two or more object.</div>
+</div>
+<div style="display:flex;flex-direction:column;min-height:0;background:radial-gradient(ellipse 60% 40% at 50% 100%,rgba(224,168,78,.06),transparent 70%)">
+<div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 40px 12px">
+<div style="width:100%;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+<sc-for list="{{ log }}" as="e" hint-placeholder-count="7">
+<sc-if value="{{ e.narr }}"><p style="margin:0;font:400 18px/1.65 'Spectral',serif;color:#ebe3d6;text-wrap:pretty">{{ e.text }}</p></sc-if>
+<sc-if value="{{ e.npc }}"><div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px"><span style="padding-top:5px;text-align:right;font:600 13px/1.2 'Cinzel',serif;color:#e0a84e">{{ e.who }}<span style="display:block;margin-top:3px;font:400 10.5px 'IBM Plex Mono',monospace;color:#a8998a">{{ e.to }}</span></span><p style="margin:0;font:400 18px/1.6 'Spectral',serif;color:#cfc4b4;text-wrap:pretty">{{ e.text }}</p></div></sc-if>
+<sc-if value="{{ e.ghost }}"><div style="display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px"><span style="padding-top:5px;text-align:right;font:600 13px/1.2 'Cinzel',serif;color:#9cc3c9">{{ e.who }}<span style="display:block;margin-top:3px;font:400 10.5px 'IBM Plex Mono',monospace;color:#a8998a">{{ e.to }}</span></span><p style="margin:0;font:400 18px/1.6 'Spectral',serif;color:#cfc4b4;text-wrap:pretty">{{ e.text }}</p></div></sc-if>
+<sc-if value="{{ e.you }}"><p style="margin:0;padding-left:136px;font:italic 400 17px/1.6 'Spectral',serif;color:#a8998a"><span style="font-style:normal;color:#e0a84e">›</span> {{ e.text }}</p></sc-if>
+<sc-if value="{{ e.enc }}"><div style="display:flex;flex-direction:column;gap:8px;padding:14px 18px;border:1px solid rgba(208,100,79,.45);border-radius:4px;background:rgba(168,67,47,.07)"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#d0644f">{{ e.tag }}</span><p style="margin:0;font:400 17px/1.6 'Spectral',serif;color:#ebe3d6">{{ e.text }}</p></div></sc-if>
+<sc-if value="{{ e.sys }}"><span style="padding-left:136px;font:500 12px/1.4 'IBM Plex Mono',monospace;color:#d0644f">{{ e.text }}</span></sc-if>
+</sc-for>
+</div>
+</div>
+<div style="flex:none;padding:18px 40px 22px;border-top:1px solid #33291f;background:#0f0d0b">
+<div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#e0a84e">WHAT DO YOU DO?</span><span style="font:400 11px/1 'IBM Plex Mono',monospace;color:#a8998a">1–4 to choose · or write your own</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<sc-for list="{{ choices }}" as="c" hint-placeholder-count="4">
+<button style="display:flex;align-items:flex-start;gap:12px;padding:12px 14px;text-align:left;background:#15110e;border:1px solid #4a3c2e;border-radius:4px;cursor:pointer" style-hover="border-color:#e0a84e;background:#1e1813"><span style="flex:none;width:22px;height:22px;display:grid;place-items:center;border:1px solid #4a3c2e;border-radius:3px;font:500 11px/1 'IBM Plex Mono',monospace;color:#e0a84e">{{ c.k }}</span><span style="display:flex;flex-direction:column;gap:3px"><span style="font:400 15.5px/1.35 'Spectral',serif;color:#ebe3d6">{{ c.text }}</span><span style="font:400 11px/1.3 'IBM Plex Mono',monospace;color:#a8998a">{{ c.hint }}</span></span></button>
+</sc-for>
+</div>
+<div style="display:flex;gap:8px"><input placeholder="Or describe what you do…" style="flex:1;height:44px;padding:0 14px;background:#0d0b09;border:1px solid #4a3c2e;border-radius:4px;color:#ebe3d6;font:400 16px 'Spectral',serif;outline:none"><button style="height:44px;padding:0 22px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">ACT</button></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="dv-opt" id="1j"><div class="dv-olabel"><a class="dv-oid" href="#1j">1j</a>Mobile · party strip + log + choices</div>
+<div class="dv-card" style="width:390px;height:844px;display:flex;flex-direction:column">
+<div style="flex:none;display:flex;align-items:baseline;justify-content:space-between;padding:14px 16px 10px"><span style="font:600 15px/1 'Cinzel',serif;color:#ebe3d6">The Drowned Halls</span><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;color:#a8998a">D4 · R3/7 · TORCH 41%</span></div>
+<div style="flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 12px 12px;border-bottom:1px solid #33291f">
+<dc-import name="PartyCard" variant="row" cls="Mage" who="Ysolde" sex="F" hp="22" max="28" hint-size="100%,92px"></dc-import>
+<dc-import name="PartyCard" variant="row" cls="Knight" who="Bram Holloway" hp="38" max="44" leader="{{ true }}" hint-size="100%,92px"></dc-import>
+<dc-import name="PartyCard" variant="row" cls="Archer" who="Wren Ashby" sex="F" hp="11" max="30" state="injured" hint-size="100%,92px"></dc-import>
+<dc-import name="PartyCard" variant="row" cls="Monk" who="Tobiah Marsh" hp="26" max="32" state="familiar" hint-size="100%,92px"></dc-import>
+</div>
+<div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:16px 18px">
+<sc-for list="{{ logShort }}" as="e" hint-placeholder-count="5">
+<sc-if value="{{ e.narr }}"><p style="margin:0;font:400 16px/1.6 'Spectral',serif;color:#ebe3d6">{{ e.text }}</p></sc-if>
+<sc-if value="{{ e.npc }}"><p style="margin:0;font:400 16px/1.55 'Spectral',serif;color:#cfc4b4"><span style="font:600 12.5px 'Cinzel',serif;color:#e0a84e">{{ e.who }} </span>{{ e.text }}</p></sc-if>
+<sc-if value="{{ e.ghost }}"><p style="margin:0;font:400 16px/1.55 'Spectral',serif;color:#cfc4b4"><span style="font:600 12.5px 'Cinzel',serif;color:#9cc3c9">{{ e.who }} </span>{{ e.text }}</p></sc-if>
+<sc-if value="{{ e.enc }}"><div style="display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid rgba(208,100,79,.45);border-radius:4px;background:rgba(168,67,47,.07)"><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#d0644f">{{ e.tag }}</span><p style="margin:0;font:400 15.5px/1.5 'Spectral',serif;color:#ebe3d6">{{ e.text }}</p></div></sc-if>
+<sc-if value="{{ e.sys }}"><span style="font:500 11.5px/1.4 'IBM Plex Mono',monospace;color:#d0644f">{{ e.text }}</span></sc-if>
+</sc-for>
+</div>
+<div style="flex:none;display:flex;flex-direction:column;gap:7px;padding:12px;border-top:1px solid #33291f;background:#0f0d0b">
+<sc-for list="{{ choices }}" as="c" hint-placeholder-count="4">
+<button style="min-height:44px;display:flex;align-items:center;gap:10px;padding:8px 12px;text-align:left;background:#15110e;border:1px solid #4a3c2e;border-radius:4px"><span style="flex:none;font:500 11px/1 'IBM Plex Mono',monospace;color:#e0a84e">{{ c.k }}</span><span style="font:400 15px/1.3 'Spectral',serif;color:#ebe3d6">{{ c.text }}</span></button>
+</sc-for>
+<div style="display:flex;gap:6px"><input placeholder="Or describe what you do…" style="flex:1;min-width:0;height:44px;padding:0 12px;background:#0d0b09;border:1px solid #4a3c2e;border-radius:4px;color:#ebe3d6;font:400 16px 'Spectral',serif;outline:none"><button style="height:44px;padding:0 16px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 12px/1 'IBM Plex Mono',monospace;letter-spacing:.1em">ACT</button></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="dv-turn" id="s-end" data-screen-label="Death and summary">
+<div class="dv-thd"><a class="dv-tid" href="#s-end">4</a><span class="dv-tname">Death / restart · end-of-run summary</span></div>
+<div class="dv-opts">
+<div class="dv-opt" id="1k"><div class="dv-olabel"><a class="dv-oid" href="#1k">1k</a>Desktop · death</div>
+<div class="dv-card" style="width:1280px;height:800px;display:grid;place-items:center;background:radial-gradient(ellipse 40% 35% at 50% 45%,rgba(224,168,78,.07),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 50%,transparent 40%,#000 100%),#0b0908">
+<div style="width:100%;max-width:620px;display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;padding:0 24px">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#a8998a">RUN 7 · ENDED · 47:12</span>
+<h1 style="margin:0;font:700 80px/1 'Cinzel',serif;letter-spacing:.04em;color:#ebe3d6">You died.</h1>
+<p style="margin:0;font:400 20px/1.6 'Spectral',serif;color:#cfc4b4;text-wrap:pretty">The Drowned Halls, depth four. The water took you before the eels did.</p>
+<div style="display:flex;gap:28px;justify-content:center;padding:18px 0;border-top:1px solid #33291f;border-bottom:1px solid #33291f;width:100%">
+<span style="font:600 18px/1 'Cinzel',serif;color:#ebe3d6;opacity:.75">Bram Holloway</span>
+<span style="font:600 18px/1 'Cinzel',serif;color:#ebe3d6;opacity:.45;filter:blur(.6px)">Wren Ashby</span>
+<span style="font:600 18px/1 'Cinzel',serif;color:#9cc3c9;opacity:.3;filter:blur(1.4px)">Tobiah Marsh</span>
+</div>
+<p style="margin:0;font:italic 400 17px/1.6 'Spectral',serif;color:#a8998a;text-wrap:pretty">Their names are already slipping. When you wake, you won't know them — but some faces may sit like a word on the tip of your tongue.</p>
+<div style="display:flex;gap:12px">
+<button style="height:50px;padding:0 26px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">WAKE IN THE TAVERN</button>
+<button style="height:50px;padding:0 22px;background:transparent;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">VIEW RUN SUMMARY</button>
+</div>
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#9cc3c9">◦ 3 FAINT TRACES WILL CARRY FORWARD</span>
+</div>
+</div>
+</div>
+<div class="dv-opt" id="1l"><div class="dv-olabel"><a class="dv-oid" href="#1l">1l</a>Mobile · death</div>
+<div class="dv-card" style="width:390px;height:844px;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:28px;box-sizing:border-box;text-align:center;background:radial-gradient(ellipse 70% 35% at 50% 42%,rgba(224,168,78,.08),transparent 70%),radial-gradient(ellipse 140% 90% at 50% 50%,transparent 40%,#000 100%),#0b0908">
+<span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.2em;color:#a8998a">RUN 7 · ENDED · 47:12</span>
+<h1 style="margin:0;font:700 52px/1 'Cinzel',serif;color:#ebe3d6">You died.</h1>
+<p style="margin:0;font:400 17px/1.55 'Spectral',serif;color:#cfc4b4">The Drowned Halls, depth four. The water took you before the eels did.</p>
+<div style="display:flex;flex-direction:column;gap:12px;padding:16px 0;border-top:1px solid #33291f;border-bottom:1px solid #33291f">
+<span style="font:600 17px/1 'Cinzel',serif;color:#ebe3d6;opacity:.75">Bram Holloway</span>
+<span style="font:600 17px/1 'Cinzel',serif;color:#ebe3d6;opacity:.45;filter:blur(.6px)">Wren Ashby</span>
+<span style="font:600 17px/1 'Cinzel',serif;color:#9cc3c9;opacity:.3;filter:blur(1.4px)">Tobiah Marsh</span>
+</div>
+<p style="margin:0;font:italic 400 15.5px/1.55 'Spectral',serif;color:#a8998a;text-wrap:pretty">Their names are already slipping. Some faces may stay, like a word on the tip of your tongue.</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<button style="height:50px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">WAKE IN THE TAVERN</button>
+<button style="height:48px;background:transparent;color:#ebe3d6;border:1px solid #4a3c2e;border-radius:4px;font:600 12.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">VIEW RUN SUMMARY</button>
+</div>
+<span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#9cc3c9">◦ 3 FAINT TRACES CARRY FORWARD</span>
+</div>
+</div>
+<div class="dv-opt" id="1m"><div class="dv-olabel"><a class="dv-oid" href="#1m">1m</a>Desktop · end-of-run summary</div>
+<div class="dv-card" style="width:1280px">
+<div style="padding:48px 64px;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:24px;border-bottom:1px solid #33291f">
+<div style="display:flex;flex-direction:column;gap:10px"><span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#a8998a">RUN 7 · SUMMARY</span><h1 style="margin:0;font:600 36px/1.1 'Cinzel',serif;color:#ebe3d6">Lost in the Drowned Halls</h1></div>
+<div style="display:flex;gap:36px">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">TIME</span><span style="font:500 22px/1 'IBM Plex Mono',monospace;color:#ebe3d6">47:12</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">DEEPEST</span><span style="font:500 22px/1 'IBM Plex Mono',monospace;color:#ebe3d6">4 / 7</span></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#a8998a">SURVIVORS</span><span style="font:500 22px/1 'IBM Plex Mono',monospace;color:#ebe3d6">2 / 4</span></div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:56px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#a8998a">PARTY OUTCOME</span>
+<dc-import name="PartyCard" cls="Mage" who="Ysolde" sex="F" hp="0" max="28" state="dead" you="{{ true }}" traits="drowned, depth 4" note="DEPTH 4" hint-size="100%,72px"></dc-import>
+<dc-import name="PartyCard" cls="Knight" who="Bram Holloway" hp="9" max="44" state="injured" leader="{{ true }}" traits="carried the torch out" note="broken hand · survives" hint-size="100%,92px"></dc-import>
+<dc-import name="PartyCard" cls="Archer" who="Wren Ashby" sex="F" hp="0" max="30" state="dead" traits="covered the retreat" note="DEPTH 4" hint-size="100%,72px"></dc-import>
+<dc-import name="PartyCard" cls="Monk" who="Tobiah Marsh" hp="20" max="32" traits="walked out unhurt" hint-size="100%,72px"></dc-import>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<span style="font:500 11px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#a8998a">KEY DECISIONS</span>
+<div style="display:flex;flex-direction:column">
+<sc-for list="{{ decisions }}" as="d" hint-placeholder-count="5">
+<div style="display:grid;grid-template-columns:72px 14px minmax(0,1fr);gap:14px;padding:0 0 20px">
+<span style="padding-top:4px;text-align:right;font:500 11px/1.2 'IBM Plex Mono',monospace;color:#a8998a">{{ d.when }}</span>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="width:9px;height:9px;margin-top:4px;transform:rotate(45deg);background:#e0a84e"></span><span style="flex:1;width:1px;background:#33291f"></span></div>
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font:500 17px/1.35 'Spectral',serif;color:#ebe3d6">{{ d.what }}</span><span style="font:italic 400 15px/1.45 'Spectral',serif;color:#a8998a">{{ d.then }}</span></div>
+</div>
+</sc-for>
+</div>
+<button style="align-self:flex-start;height:48px;padding:0 24px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">WAKE IN THE TAVERN</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="dv-opt" id="1n"><div class="dv-olabel"><a class="dv-oid" href="#1n">1n</a>Mobile · summary</div>
+<div class="dv-card" style="width:390px;height:844px;display:flex;flex-direction:column">
+<div style="flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:20px;padding:24px 18px">
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.16em;color:#a8998a">RUN 7 · 47:12 · DEPTH 4/7</span><h1 style="margin:0;font:600 26px/1.15 'Cinzel',serif;color:#ebe3d6">Lost in the Drowned Halls</h1></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">
+<dc-import name="PartyCard" variant="row" cls="Mage" who="Ysolde" hp="0" max="28" state="dead" hint-size="100%,92px"></dc-import>
+<dc-import name="PartyCard" variant="row" cls="Knight" who="Bram Holloway" hp="9" max="44" state="injured" leader="{{ true }}" hint-size="100%,92px"></dc-import>
+<dc-import name="PartyCard" variant="row" cls="Archer" who="Wren Ashby" hp="0" max="30" state="dead" hint-size="100%,92px"></dc-import>
+<dc-import name="PartyCard" variant="row" cls="Monk" who="Tobiah Marsh" hp="20" max="32" hint-size="100%,92px"></dc-import>
+</div>
+<span style="font:400 14px/1.5 'Spectral',serif;color:#a8998a">Bram and Tobiah made it out. You and Wren did not.</span>
+<div style="display:flex;flex-direction:column;gap:2px;border-top:1px solid #33291f;padding-top:16px">
+<span style="font:500 10.5px/1 'IBM Plex Mono',monospace;letter-spacing:.14em;color:#a8998a;margin-bottom:12px">KEY DECISIONS</span>
+<sc-for list="{{ decisions }}" as="d" hint-placeholder-count="5">
+<div style="display:grid;grid-template-columns:12px minmax(0,1fr);gap:12px;padding-bottom:14px"><span style="width:8px;height:8px;margin-top:7px;transform:rotate(45deg);background:#e0a84e"></span><div style="display:flex;flex-direction:column;gap:3px"><span style="font:500 15.5px/1.35 'Spectral',serif;color:#ebe3d6">{{ d.what }}</span><span style="font:italic 400 14px/1.4 'Spectral',serif;color:#a8998a">{{ d.then }}</span></div></div>
+</sc-for>
+</div>
+</div>
+<div style="flex:none;padding:14px 16px;border-top:1px solid #33291f"><button style="width:100%;height:50px;background:#e0a84e;color:#1a120a;border:none;border-radius:4px;font:600 13px/1 'IBM Plex Mono',monospace;letter-spacing:.12em">WAKE IN THE TAVERN</button></div>
+</div>
+</div>
+</div>
+<p class="dv-next">Try next: "explore a more parchment-and-ink log treatment for <a class="dv-oid" href="#1i">1i</a>" · "make familiarity even subtler" · "add combat-turn states to the dungeon screen"</p>
+</section></x-dc>
+<script type="text/x-dc" data-dc-script>
+const LOG = [
+  { narr: true, text: 'The stair ends in water. Ankle-deep, black, and colder than it has any right to be. Bram\u2019s torch throws the ceiling into relief \u2014 low vaults, slick with something that isn\u2019t moss.' },
+  { npc: true, who: 'Wren', to: 'to Bram', text: '\u201CYou\u2019re walking us straight into the drowned halls. You know that.\u201D' },
+  { npc: true, who: 'Bram', to: 'to Wren', text: '\u201CI know where I\u2019m walking. Keep your bow dry.\u201D' },
+  { you: true, text: 'You cast a ward-light ahead. It gutters, then holds.' },
+  { enc: true, tag: 'ENCOUNTER · DROWNED EELS ×3', text: 'Something moves under the surface \u2014 three shapes, low and quick, circling the light.' },
+  { sys: true, text: 'Wren looses an arrow. Her ribs catch \u2014 the shot goes wide. (Injury: \u22122 accuracy)' },
+  { ghost: true, who: 'Tobiah', to: 'to you', text: '\u201CHave we\u2014 no. Forget it. Stay behind me.\u201D' },
+];
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      sso: [
+        { name: 'Google', i: 'G' },
+        { name: 'Amazon', i: 'A' },
+        { name: 'Facebook', i: 'F' },
+        { name: 'Discord', i: 'D' },
+      ],
+      palette: [
+        { name: 'Pitch', hex: '#0d0b09', role: 'base' },
+        { name: 'Soot', hex: '#15110e', role: 'surface' },
+        { name: 'Hearth', hex: '#1e1813', role: 'raised' },
+        { name: 'Timber', hex: '#33291f', role: 'lines' },
+        { name: 'Iron', hex: '#5e5a55', role: 'disabled' },
+        { name: 'Ash', hex: '#a8998a', role: 'secondary text' },
+        { name: 'Parchment', hex: '#ebe3d6', role: 'primary text' },
+        { name: 'Ember', hex: '#e0a84e', role: 'accent · HP · leader' },
+        { name: 'Ember Deep', hex: '#8a6530', role: 'pressed · glow' },
+        { name: 'Blood', hex: '#d0644f', role: 'injury text' },
+        { name: 'Blood Deep', hex: '#a8432f', role: 'low HP fill' },
+        { name: 'Ghost', hex: '#9cc3c9', role: 'familiarity' },
+      ],
+      classes: [
+        { name: 'Knight', mono: 'KN', motif: 'great helm, kite shield', role: 'Holds the line' },
+        { name: 'Mage', mono: 'MG', motif: 'open hand, single ember', role: 'Wards and fire', selected: true },
+        { name: 'Archer', mono: 'AR', motif: 'hood, drawn longbow', role: 'Strikes from range' },
+        { name: 'Swordsman', mono: 'SW', motif: 'lone blade, cross-guard', role: 'Fast, precise' },
+        { name: 'Monk', mono: 'MK', motif: 'wrapped fists, beads', role: 'Mends, deflects' },
+        { name: 'Barbarian', mono: 'BB', motif: 'twin axes, fur mantle', role: 'Hits hard, bleeds' },
+      ],
+      roster: [
+        { name: 'Tobiah Marsh', mono: 'MK', cls: 'Monk', sex: '♂', hp: 32, traits: 'Quiet · Watchful · Superstitious', flavor: 'Has been watching you since you woke. Hasn\u2019t touched his ale.', approach: true, familiar: true },
+        { name: 'Bram Holloway', mono: 'KN', cls: 'Knight', sex: '♂', hp: 44, traits: 'Dutiful · Stubborn · Dry humor', flavor: 'Sits alone, working the dents out of an old helm.', joined: true },
+        { name: 'Wren Ashby', mono: 'AR', cls: 'Archer', sex: '♀', hp: 30, traits: 'Sharp-tongued · Restless · Loyal once earned', flavor: 'Re-fletching arrows and arguing with the barkeep.', joined: true },
+        { name: 'Maren Dusk', mono: 'SW', cls: 'Swordsman', sex: '♀', hp: 36, traits: 'Proud · Calculating · Honest', flavor: 'Wants to know what\u2019s in it for her before she sits down.', open: true },
+        { name: 'Oskar Vell', mono: 'BB', cls: 'Barbarian', sex: '♂', hp: 48, traits: 'Loud · Generous · Reckless', flavor: 'Buying rounds he can\u2019t afford.', open: true },
+        { name: 'Hale Carrow', mono: 'MG', cls: 'Mage', sex: '♂', hp: 26, traits: 'Nervous · Curious · Bookish', flavor: 'Asks too many questions about the dungeon\u2019s lower floors.', open: true },
+      ],
+      log: LOG,
+      logShort: LOG.filter((e, i) => [0, 1, 4, 5, 6].includes(i)),
+      choices: [
+        { k: '1', text: 'Hold the line and fight in the water.', hint: 'Wren is hurt — she may not keep up' },
+        { k: '2', text: 'Fall back to the stair.', hint: 'Safe footing · lose the torch time' },
+        { k: '3', text: 'Follow Tobiah toward the side passage.', hint: 'He seems sure. You don\u2019t know why.' },
+        { k: '4', text: 'Ask Bram to make the call.', hint: 'Leader decides · party trusts +1' },
+      ],
+      decisions: [
+        { when: 'TAVERN', what: 'Let Tobiah join, though no one knew him.', then: 'He never explained why he chose you.' },
+        { when: 'TAVERN', what: 'Voted Bram to lead, 2–1–1.', then: 'Wren didn\u2019t forgive it until depth three.' },
+        { when: 'DEPTH 2', what: 'Spared the cartographer.', then: 'His map showed the flooded stair — and not what was under it.' },
+        { when: 'DEPTH 3', what: 'Took the flooded stair over the rope bridge.', then: 'Bram\u2019s call. You agreed.' },
+        { when: 'DEPTH 4', what: 'Held the line in the water.', then: 'Wren covered the retreat. You went under.' },
+      ],
+      votes: [
+        { name: 'Bram Holloway', mono: 'KN', pips: [1, 1], selected: true, quote: 'Tobiah: \u201CHe\u2019s steady. Someone should be.\u201D' },
+        { name: 'Wren Ashby', mono: 'AR', pips: [1], quote: 'Bram: \u201CShe sees what the rest of us miss.\u201D' },
+        { name: 'Ysolde (you)', mono: 'MG', pips: [1], quote: 'Wren: \u201CAnyone but him. Fine \u2014 her.\u201D' },
+        { name: 'Tobiah Marsh', mono: 'MK', pips: [] },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
